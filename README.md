@@ -1,3 +1,12 @@
+# Project overview
+
+Recipe database - add your favorite recipes, then filter by ingredients and time to see which ones you can make with things you currently have!
+
+# Future development
+
+Add ability to add recipes w/ ingredients via url to existing recipe instead of manually
+
+
 # AI usage
 
 ChatGPT was used to help write small sections of code and assist in debugging as described below:
@@ -10,9 +19,6 @@ I asked it to debug when I was having issues with fields filling in with the sam
 
 I asked for help with filtering by ingredient in the backend where it provided a query which I verified
 with my own SQL knowledge by going through line by line to make sure it made sense to me and by testing it with the filter.
-
-
-
 
 
 

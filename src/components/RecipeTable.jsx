@@ -50,26 +50,6 @@ function RecipeTable() {
       .map(rpi => rpi.ingredient_id);
   };
 
-  /*
-  const filteredRows = rows.filter((r) => {
-    const time = Number(r.time);
-    //filter by time
-    if (appliedMin && time < Number(appliedMin)) return false;
-    if (appliedMax && time > Number(appliedMax)) return false;
-    
-    //filter by ingredients
-    if (appliedIngredients.length > 0) {
-      const recipeIngredientIds = getIngredientIdsForRecipe(r.id);
-  
-      const hasAll = appliedIngredients.every(id =>
-        recipeIngredientIds.includes(id)
-      );
-  
-      if (!hasAll) return false;
-    }
-    return true;
-  });
-  */
 
   const loadRecipes = () => {
     fetch('/api/recipes')
@@ -91,24 +71,6 @@ function RecipeTable() {
       .then(res => res.json())
       .then(data => setFilteredRows(data));
   };
-
-  /*
-
-  const loadRecipes = () => {
-    const params = new URLSearchParams();
-  
-    if (appliedMin) params.append("minTime", appliedMin);
-    if (appliedMax) params.append("maxTime", appliedMax);
-  
-    if (appliedIngredients.length > 0) {
-      params.append("ingredients", appliedIngredients.join(","));
-    }
-  
-    fetch(`/api/recipes?${params.toString()}`)
-      .then(res => res.json())
-      .then(data => setRows(data));
-  };
-  */
 
   const loadIngredients = () => {
     fetch('/api/ingredients')
@@ -186,6 +148,9 @@ function RecipeTable() {
       )
     : 0;
 
+  
+    //TODO type checking for time + err msg
+
   return (
     <>
       <div style={{ marginBottom: "20px", display: "flex", justifyContent: "flex-end" }}>
@@ -194,7 +159,6 @@ function RecipeTable() {
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
         />
-
         <input
           placeholder="Time (mins)"
           value={form.time}
@@ -208,6 +172,7 @@ function RecipeTable() {
             setForm({ ...form, instructions: e.target.value })
           }
         />
+        { /* TODO : fix adding duplicate names + add error msg */ }
         <button onClick={addRecipe}>Add Recipe</button>
       </div>
       

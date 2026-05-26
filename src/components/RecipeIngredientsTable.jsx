@@ -108,6 +108,7 @@ function RecipeIngredientsTable() {
         setSelectedIn(id);
         }}
       >
+      {/* TODO : fix - able to select ingredient already in recipe */}
       <option value="">Select Ingredient</option>
       {ingredients.map((row) => (
         <option key={row.id} value={row.id}>
